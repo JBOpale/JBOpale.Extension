@@ -180,13 +180,30 @@ namespace JBOpale
             }
         }
 
+        // Longueur maximale d'une adresse e-mail utilisable en SMTP (RFC 5321, erratum 1690).
+        private const int MaxEmailLength = 254;
+
         /// <summary>
         /// Indique si la chaîne a la forme d'une adresse e-mail (contrôle de syntaxe simple).
+        /// Une adresse de plus de 254 caractères est refusée.
         /// </summary>
         public static bool IsValidEmail(this string value)
         {
             if (string.IsNullOrWhiteSpace(value)) return false;
-            return Regex.IsMatch(value.Trim(), @"^[^@\s]+@[^@\s]+\.[^@\s]+$", RegexOptions.CultureInvariant);
+            string email = value.Trim();
+            if (email.Length > MaxEmailLength) return false;
+
+            // Parcours linéaire, sans expression régulière : le temps de calcul reste borné quelle que soit la saisie.
+            foreach (char c in email)
+            {
+                if (char.IsWhiteSpace(c)) return false;
+            }
+            int at = email.IndexOf('@');
+            if (at <= 0 || at != email.LastIndexOf('@')) return false;
+
+            // Le domaine doit contenir un point qui ne soit ni son premier ni son dernier caractère.
+            string domain = email.Substring(at + 1);
+            return domain.Length >= 3 && domain.IndexOf('.', 1, domain.Length - 2) >= 0;
         }
 
         /// <summary>
