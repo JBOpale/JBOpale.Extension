@@ -98,12 +98,9 @@ namespace JBOpale
                     Mime = "image/gif";
                     break;
                 case ".htm":
+                case ".html":
                     Description = "fichier HyperText Markup Language (HTML)";
                     Mime = "text/html";
-                    break;
-                case ".html":
-                    Description = "";
-                    Mime = "";
                     break;
                 case ".ico":
                     Description = "icône";
@@ -118,12 +115,9 @@ namespace JBOpale
                     Mime = "application/java-archive";
                     break;
                 case ".jpeg":
+                case ".jpg":
                     Description = "image JPEG";
                     Mime = "image/jpeg";
-                    break;
-                case ".jpg":
-                    Description = "";
-                    Mime = "";
                     break;
                 case ".js":
                     Description = "JavaScript (ECMAScript)";
@@ -134,12 +128,9 @@ namespace JBOpale
                     Mime = "application/json";
                     break;
                 case ".mid":
+                case ".midi":
                     Description = "fichier audio Musical Instrument Digital Interface (MIDI)";
                     Mime = "audio/midi";
-                    break;
-                case ".midi":
-                    Description = "";
-                    Mime = "";
                     break;
                 case ".mpeg":
                     Description = "vidéo MPEG";
@@ -218,12 +209,9 @@ namespace JBOpale
                     Mime = "application/x-tar";
                     break;
                 case ".tif":
+                case ".tiff":
                     Description = "image au format Tagged Image File Format (TIFF)";
                     Mime = "image/tiff";
-                    break;
-                case ".tiff":
-                    Description = "";
-                    Mime = "";
                     break;
                 case ".ts":
                     Description = "fichier Typescript";
@@ -472,7 +460,8 @@ namespace JBOpale
 
             foreach (var item in lst)
             {
-                table.Rows.Add(item.ToString());
+                // Valeur typée, sans passer par du texte : un DateTime garde ses millisecondes.
+                table.Rows.Add(item);
             }
 
             var pList = new SqlParameter(NomParametre, SqlDbType.Structured);
