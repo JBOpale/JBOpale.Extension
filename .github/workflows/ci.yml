@@ -9,7 +9,8 @@ on:
 jobs:
   test:
     name: JBOpale.Extensions - Tests (push main)
-    runs-on: [self-hosted, Windows, SURFACE-BOOK-3]
+    # Runners mutualisés : premier runner Windows libre du pool (maison ou bureau), voir CONTRIBUTING.md.
+    runs-on: [self-hosted, Windows, jbopale-pool]
 
     # Runner Windows : bash pointe sur un WSL vide, toutes les étapes sont en PowerShell.
     defaults:

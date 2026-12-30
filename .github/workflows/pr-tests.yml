@@ -26,8 +26,9 @@ jobs:
     name: JBOpale.Extensions - Tests PR
     # Dépôt public : le code d'une PR venant d'un fork ne doit jamais s'exécuter sur le runner self-hosted.
     # Ces PR sont envoyées sur ubuntu-latest où la première étape échoue (le job n'est pas sauté).
-    # Les autres runs utilisent le runner Windows (net48 exige Windows).
-    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","Windows","SURFACE-BOOK-3"]') }}
+    # Les autres runs partent sur le premier runner Windows libre du pool mutualisé (maison ou bureau,
+    # étiquette jbopale-pool, voir CONTRIBUTING.md) ; net48 exige Windows.
+    runs-on: ${{ (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) && 'ubuntu-latest' || fromJSON('["self-hosted","Windows","jbopale-pool"]') }}
 
     defaults:
       run:
